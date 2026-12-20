@@ -20,3 +20,8 @@ output "public_subnet_ids" {
   description = "Sous-réseaux publics (deux zones)"
   value       = aws_subnet.public[*].id
 }
+
+output "replication_role_arn" {
+  description = "Rôle IAM utilisé par S3 pour la réplication"
+  value       = aws_iam_role.replication.arn
+}
