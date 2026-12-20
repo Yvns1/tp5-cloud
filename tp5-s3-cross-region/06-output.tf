@@ -30,3 +30,13 @@ output "web_instance_id" {
   description = "Instance du serveur web (session SSM : aws ssm start-session --target <id>)"
   value       = aws_instance.web.id
 }
+
+output "logs_bucket" {
+  description = "Bucket source des access logs (région principale)"
+  value       = aws_s3_bucket.logs.id
+}
+
+output "replica_bucket" {
+  description = "Bucket réplique (région de secours)"
+  value       = aws_s3_bucket.replica.id
+}
