@@ -22,8 +22,8 @@ output "public_subnet_ids" {
 }
 
 output "replication_role_arn" {
-  description = "Rôle IAM utilisé par S3 pour la réplication"
-  value       = aws_iam_role.replication.arn
+  description = "Rôle IAM utilisé par S3 pour la réplication (LabRole dans le Learner Lab)"
+  value       = local.replication_role_arn
 }
 
 output "web_instance_ids" {

@@ -17,7 +17,7 @@ resource "aws_instance" "web" {
   instance_type               = var.instance_type
   subnet_id                   = aws_subnet.public[each.value].id
   vpc_security_group_ids      = [aws_security_group.web.id]
-  iam_instance_profile        = aws_iam_instance_profile.ec2_ssm.name
+  iam_instance_profile        = local.ec2_instance_profile
   associate_public_ip_address = true
 
   # Remplace data "template_file" du squelette (fournisseur obsolète).

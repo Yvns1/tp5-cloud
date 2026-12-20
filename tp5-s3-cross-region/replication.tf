@@ -6,7 +6,7 @@
 
 resource "aws_s3_bucket_replication_configuration" "logs" {
   bucket = aws_s3_bucket.logs.id
-  role   = aws_iam_role.replication.arn
+  role   = local.replication_role_arn
 
   rule {
     id       = "replication-logs-alb"

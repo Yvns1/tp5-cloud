@@ -56,7 +56,7 @@ resource "aws_route_table_association" "public" {
 # l'ALB et le serveur se référencent mutuellement sans créer de cycle.
 
 resource "aws_security_group" "alb" {
-  name        = "sg-alb-${local.name}"
+  name        = "alb-${local.name}"
   description = "ALB : HTTP depuis Internet, sortie vers le serveur web uniquement"
   vpc_id      = aws_vpc.vpc.id
 
@@ -64,7 +64,7 @@ resource "aws_security_group" "alb" {
 }
 
 resource "aws_security_group" "web" {
-  name        = "sg-web-${local.name}"
+  name        = "web-${local.name}"
   description = "Serveur web : HTTP depuis le seul ALB, pas de SSH (acces par SSM)"
   vpc_id      = aws_vpc.vpc.id
 

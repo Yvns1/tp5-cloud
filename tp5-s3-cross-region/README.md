@@ -31,7 +31,7 @@ flowchart LR
 
 | Tâche du TP | Fichier | Ressources | Écart avec l'énoncé |
 | --- | --- | --- | --- |
-| 0. Région (groupes 4 à 7 : Paris) | `01-providers.tf`, `08-conf.auto.tfvars` | provider `aws` (eu-west-3), provider `aws.replica` (eu-west-1) | — |
+| 0. Région (groupes 4 à 7 : Paris) | `01-providers.tf`, `08-conf.auto.tfvars` | provider `aws` (région principale), provider `aws.replica` (secours) | Learner Lab : `us-east-1` → `us-west-2`, seules régions ouvertes ; compte classique : `eu-west-3` → `eu-west-1` |
 | 1. Deux serveurs Apache A et B (AL2023, t3.micro, sans clé, rôle SSM) | `ec2.tf`, `userdata/bootstrap.sh`, `iam.tf` | `aws_instance.web["A"]`, `["B"]`, `aws_iam_role.ec2_ssm`, `aws_iam_instance_profile.ec2_ssm` | HTTP ouvert seulement depuis l'ALB (pas « Anywhere ») ; IMDSv2, disque chiffré ; rôle créé ici (`esgi_EC2_Role` n'existe que sur le compte de l'école) |
 | 2. Target Group HTTP:80, health check `/index.html` (3 / 2, 6 s) | `alb.tf` | `aws_lb_target_group.web`, `aws_lb_target_group_attachment.web` | — |
 | 3. ALB public, écoute HTTP:80 | `alb.tf`, `vpc.tf` | `aws_lb.web`, `aws_lb_listener.http`, `aws_security_group.alb` | VPC dédié avec 2 sous-réseaux publics (au lieu du VPC par défaut) |
@@ -68,11 +68,19 @@ tp5-s3-cross-region/
 └── docs/                   analyse de sécurité, RTO/RPO
 ```
 
-## Prérequis
+## Prérequis et deux modes de déploiement
 
-- Un **compte AWS classique** (pas le Learner Lab : il interdit de créer les rôles IAM), avec une alerte de budget.
-- Un utilisateur IAM administrateur du compte (création de rôles et `iam:PassRole`), configuré avec `aws configure` — jamais de clé dans le code.
-- Terraform ≥ 1.6.2 et AWS CLI v2.
+Terraform ≥ 1.6.2 et AWS CLI v2. Identifiants dans le profil local (`aws configure` ou `~/.aws/credentials`), jamais dans le code. Le mode se choisit dans `08-conf.auto.tfvars` :
+
+| | Learner Lab (AWS Academy) — réglage actuel | Compte AWS classique |
+| --- | --- | --- |
+| `learner_lab` | `true` | `false` |
+| Régions | `us-east-1` → réplique `us-west-2` (seules régions ouvertes par le lab) | `eu-west-3` (Paris, énoncé) → réplique `eu-west-1` |
+| Rôle des serveurs | `LabInstanceProfile` existant | Rôle dédié `AmazonSSMManagedInstanceCore` + profil créés par Terraform |
+| Rôle de réplication | `LabRole` existant (accepte `s3.amazonaws.com`) | Rôle dédié au moindre privilège (bucket source et préfixe seulement) |
+| Ressources créées | 34 | 39 |
+
+Le Learner Lab interdit de créer des rôles IAM et refuse les régions européennes (vérifié le 20/12/2026). Le compte classique demande un utilisateur IAM administrateur (création de rôles, `iam:PassRole`) et une alerte de budget.
 
 ## Utilisation
 

@@ -17,6 +17,12 @@ variable "replica_region" {
   }
 }
 
+variable "learner_lab" {
+  type        = bool
+  description = "true : compte AWS Academy Learner Lab (création de rôles IAM interdite, on réutilise LabRole) ; false : compte classique, rôles dédiés au moindre privilège"
+  default     = false
+}
+
 variable "env" {
   type        = string
   description = "Environnement où la stack est déployée"

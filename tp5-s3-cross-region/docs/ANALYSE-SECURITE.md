@@ -41,6 +41,8 @@ Défense **locale** : IMDSv2, disque chiffré, SSM sans SSH. Défense **globale*
 | Pas de WAF devant l'ALB | Coût et hors sujet |
 | SSE-S3 et non SSE-KMS | Les access logs d'un ALB n'acceptent que SSE-S3 |
 | Protection contre la suppression de l'ALB désactivée | Le sujet exige un `destroy` complet |
+| Learner Lab : `LabRole` au lieu des rôles dédiés | Le lab interdit de créer des rôles IAM. `LabRole` a des droits bien plus larges que nécessaire : le moindre privilège n'est respecté qu'en mode compte classique (`learner_lab = false`), où le code crée un rôle limité au bucket source et au préfixe des logs |
+| Learner Lab : `us-east-1` / `us-west-2` au lieu de Paris / Irlande | Seules régions ouvertes par le lab ; le principe (deux régions distantes) est inchangé |
 | Politique gérée `AmazonSSMManagedInstanceCore` | Recommandée par AWS pour SSM ; elle permet de lire les paramètres SSM du compte, acceptable sur un compte dédié au TP sans paramètre sensible |
 
 ## 5. Questions de compréhension
