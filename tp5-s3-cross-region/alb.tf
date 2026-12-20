@@ -27,6 +27,7 @@ resource "aws_lb" "web" {
     aws_s3_bucket_policy.logs,
     aws_s3_bucket_public_access_block.logs,
     aws_s3_bucket_server_side_encryption_configuration.logs,
+    aws_s3_bucket_ownership_controls.logs,
     aws_s3_bucket_replication_configuration.logs,
     aws_route.internet,
     aws_route_table_association.public,
@@ -40,20 +41,25 @@ resource "aws_lb_target_group" "web" {
   vpc_id   = aws_vpc.vpc.id
 
   health_check {
-    path                = "/"
+    # Valeurs de l'énoncé du TP 5 (Task 2).
+    protocol            = "HTTP"
+    path                = "/index.html"
     matcher             = "200"
-    interval            = 15
-    healthy_threshold   = 2
-    unhealthy_threshold = 3
+    interval            = 6
+    timeout             = 5
+    healthy_threshold   = 3
+    unhealthy_threshold = 2
   }
 
   tags = { Name = "tg-${local.name}" }
 }
 
-# Enregistre le serveur web dans le Target Group.
+# Enregistre les deux serveurs web (A et B) dans le Target Group.
 resource "aws_lb_target_group_attachment" "web" {
+  for_each = aws_instance.web
+
   target_group_arn = aws_lb_target_group.web.arn
-  target_id        = aws_instance.web.id
+  target_id        = each.value.id
   port             = 80
 }
 

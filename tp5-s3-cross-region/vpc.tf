@@ -108,12 +108,3 @@ resource "aws_vpc_security_group_egress_rule" "web_https" {
   from_port         = 443
   to_port           = 443
 }
-
-resource "aws_vpc_security_group_egress_rule" "web_http" {
-  security_group_id = aws_security_group.web.id
-  description       = "HTTP sortant : depots de paquets"
-  cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "tcp"
-  from_port         = 80
-  to_port           = 80
-}

@@ -18,5 +18,10 @@ for tentative in 1 2 3 4 5; do
   sleep 15
 done
 
+if ! rpm -q httpd > /dev/null; then
+  echo "ERREUR : httpd non installe apres 5 tentatives" >&2
+  exit 1
+fi
+
+echo "Response coming from server ${server_name}" > /var/www/html/index.html
 systemctl enable --now httpd
-echo "Response coming from server Web ESGI" > /var/www/html/index.html

@@ -4,7 +4,7 @@
 #
 # terraform {
 #   backend "s3" {
-#     region = "eu-west-1"
+#     region = "eu-west-3"
 #     bucket = "<bucket-du-state>"
 #     key    = "security/tp5-s3-cross-region/terraform.tfstate"
 #   }

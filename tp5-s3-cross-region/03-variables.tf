@@ -48,8 +48,8 @@ variable "alb_logs_prefix" {
   default     = "alb-logs"
 
   validation {
-    condition     = length(var.alb_logs_prefix) > 0 && !startswith(var.alb_logs_prefix, "/") && !endswith(var.alb_logs_prefix, "/")
-    error_message = "alb_logs_prefix ne doit être ni vide, ni commencer, ni finir par « / »."
+    condition     = can(regex("^[a-z0-9][a-z0-9-]*(/[a-z0-9-]+)*$", var.alb_logs_prefix)) && !strcontains(lower(var.alb_logs_prefix), "awslogs")
+    error_message = "alb_logs_prefix : minuscules, chiffres, - et / internes seulement, sans / au début ni à la fin, sans « AWSLogs » (réservé par l'ALB)."
   }
 }
 

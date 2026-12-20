@@ -53,6 +53,13 @@ data "aws_iam_policy_document" "replication_assume" {
       variable = "aws:SourceAccount"
       values   = [local.account_id]
     }
+
+    # ... et seulement pour le bucket source des logs.
+    condition {
+      test     = "ArnEquals"
+      variable = "aws:SourceArn"
+      values   = ["arn:aws:s3:::${local.logs_bucket_name}"]
+    }
   }
 }
 

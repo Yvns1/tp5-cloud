@@ -26,9 +26,9 @@ output "replication_role_arn" {
   value       = aws_iam_role.replication.arn
 }
 
-output "web_instance_id" {
-  description = "Instance du serveur web (session SSM : aws ssm start-session --target <id>)"
-  value       = aws_instance.web.id
+output "web_instance_ids" {
+  description = "Serveurs web A et B (session SSM : aws ssm start-session --target <id>)"
+  value       = { for nom, instance in aws_instance.web : nom => instance.id }
 }
 
 output "logs_bucket" {
