@@ -25,3 +25,8 @@ output "replication_role_arn" {
   description = "Rôle IAM utilisé par S3 pour la réplication"
   value       = aws_iam_role.replication.arn
 }
+
+output "web_instance_id" {
+  description = "Instance du serveur web (session SSM : aws ssm start-session --target <id>)"
+  value       = aws_instance.web.id
+}

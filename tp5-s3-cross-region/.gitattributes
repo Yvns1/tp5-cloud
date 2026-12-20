@@ -1,0 +1,2 @@
+# Le script de démarrage est exécuté par bash sur Linux : fins de ligne LF.
+*.sh text eol=lf
