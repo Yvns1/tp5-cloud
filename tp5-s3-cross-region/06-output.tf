@@ -10,3 +10,13 @@ output "regions" {
     replique   = var.replica_region
   }
 }
+
+output "vpc_id" {
+  description = "Identifiant du VPC"
+  value       = aws_vpc.vpc.id
+}
+
+output "public_subnet_ids" {
+  description = "Sous-réseaux publics (deux zones)"
+  value       = aws_subnet.public[*].id
+}
