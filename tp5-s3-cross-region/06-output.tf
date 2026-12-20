@@ -40,3 +40,8 @@ output "replica_bucket" {
   description = "Bucket réplique (région de secours)"
   value       = aws_s3_bucket.replica.id
 }
+
+output "alb_url" {
+  description = "Adresse publique du service (à tester avec curl)"
+  value       = "http://${aws_lb.web.dns_name}"
+}
