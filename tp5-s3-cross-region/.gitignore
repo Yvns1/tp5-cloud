@@ -1,0 +1,10 @@
+# Le .gitignore racine (projet pizza-del-esgi) ignore tous les *.tfvars :
+# on réautorise le fichier de configuration du TP, qui ne contient aucun secret.
+!08-conf.auto.tfvars
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.vscode/
+.env

@@ -1,0 +1,64 @@
+############################
+##### Account variables ####
+############################
+
+variable "aws_region" {
+  type        = string
+  description = "Région principale (serveur web, ALB, bucket des logs source)"
+}
+
+variable "replica_region" {
+  type        = string
+  description = "Région de secours qui reçoit la réplique des logs"
+
+  validation {
+    condition     = length(var.replica_region) > 0
+    error_message = "replica_region doit être renseignée."
+  }
+}
+
+variable "env" {
+  type        = string
+  description = "Environnement où la stack est déployée"
+}
+
+############################
+##### Réseau / serveur #####
+############################
+
+variable "vpc_cidr" {
+  type        = string
+  description = "Plage d'adresses du VPC"
+  default     = "10.7.0.0/16"
+}
+
+variable "instance_type" {
+  type        = string
+  description = "Type de l'instance du serveur web"
+  default     = "t3.micro"
+}
+
+############################
+##### Logs de l'ALB ########
+############################
+
+variable "alb_logs_prefix" {
+  type        = string
+  description = "Préfixe des access logs de l'ALB dans le bucket (sans / au début ni à la fin)"
+  default     = "alb-logs"
+
+  validation {
+    condition     = length(var.alb_logs_prefix) > 0 && !startswith(var.alb_logs_prefix, "/") && !endswith(var.alb_logs_prefix, "/")
+    error_message = "alb_logs_prefix ne doit être ni vide, ni commencer, ni finir par « / »."
+  }
+}
+
+############################
+#####   Tags values   ######
+############################
+
+variable "tags_override" {
+  description = "Variable intermédiaire pour surcharger les valeurs des tags"
+  type        = map(string)
+  default     = {}
+}
