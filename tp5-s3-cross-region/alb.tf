@@ -13,7 +13,7 @@ resource "aws_lb" "web" {
   enable_deletion_protection = false # le TP exige un destroy complet
 
   access_logs {
-    bucket  = aws_s3_bucket.logs.id
+    bucket  = awscc_s3_bucket.logs.bucket_name
     prefix  = var.alb_logs_prefix
     enabled = true
   }
@@ -25,9 +25,6 @@ resource "aws_lb" "web" {
   # Au destroy, l'ALB est supprimé en premier (plus aucun log n'arrive).
   depends_on = [
     aws_s3_bucket_policy.logs,
-    aws_s3_bucket_public_access_block.logs,
-    aws_s3_bucket_server_side_encryption_configuration.logs,
-    aws_s3_bucket_ownership_controls.logs,
     aws_s3_bucket_replication_configuration.logs,
     aws_route.internet,
     aws_route_table_association.public,

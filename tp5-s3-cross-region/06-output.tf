@@ -33,12 +33,12 @@ output "web_instance_ids" {
 
 output "logs_bucket" {
   description = "Bucket source des access logs (région principale)"
-  value       = aws_s3_bucket.logs.id
+  value       = awscc_s3_bucket.logs.bucket_name
 }
 
 output "replica_bucket" {
   description = "Bucket réplique (région de secours)"
-  value       = aws_s3_bucket.replica.id
+  value       = awscc_s3_bucket.replica.bucket_name
 }
 
 output "alb_url" {
